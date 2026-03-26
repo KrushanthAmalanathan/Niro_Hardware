@@ -1,0 +1,189 @@
+/* Soft animated grid + vignette */
+.bg-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.07) 1px, transparent 0);
+  background-size: 44px 44px;
+}
+
+/* Slow gradient shimmer (premium) */
+.shimmer {
+  background: linear-gradient(90deg,
+    rgba(255,255,255,0.05),
+    rgba(255,255,255,0.12),
+    rgba(255,255,255,0.05));
+  background-size: 200% 100%;
+  animation: shimmer 7s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Card glow on hover */
+.card-glow {
+  position: relative;
+}
+.card-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 24px;
+  background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255,255,255,0.16), transparent 45%);
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+.card-glow:hover::before { opacity: 1; }
+
+
+.card-glow {
+  position: relative;
+}
+
+.card-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 24px;
+  background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 255, 255, 0.18),
+      transparent 45%);
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+
+.card-glow:hover::before {
+  opacity: 1;
+}
+
+
+/* --- Brands marquee --- */
+@keyframes brand-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.brand-marquee {
+  display: flex;
+  width: max-content;
+  animation: brand-marquee 26s linear infinite;
+}
+
+.brand-marquee-wrap:hover .brand-marquee {
+  animation-play-state: paused;
+}
+
+/* --- Logo card polish --- */
+.brand-card {
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+.brand-card:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes product-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.product-marquee {
+  display: flex;
+  width: max-content;
+  animation: product-marquee 30s linear infinite;
+}
+
+.product-marquee-wrap:hover .product-marquee {
+  animation-play-state: paused;
+}
+
+
+/* Premium fade edges for marquees */
+.fade-edges {
+  position: relative;
+}
+
+.fade-edges::before,
+.fade-edges::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 64px;           /* edge width */
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* .fade-edges::before {
+  left: 0;
+  background: linear-gradient(to right, rgba(0,0,0,0.95), rgba(0,0,0,0));
+}
+
+.fade-edges::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(0,0,0,0.95), rgba(0,0,0,0));
+} */
+
+@keyframes product-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.product-marquee {
+  display: flex;
+  width: max-content;
+  animation: product-marquee 30s linear infinite;
+  will-change: transform;
+}
+
+/* Hover = slow instead of freeze */
+.product-marquee-wrap:hover .product-marquee {
+  animation-duration: 60s;
+}
+
+
+/* Helps scrolling + animations feel smoother */
+.will-transform {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* --- Sequenced Shimmer for ValueProps --- */
+@keyframes sequenced-shine {
+  0% { transform: translateX(-150%) skewX(-18deg); opacity: 0; }
+  15% { opacity: 0.8; }
+  85% { opacity: 0.8; }
+  100% { transform: translateX(250%) skewX(-18deg); opacity: 0; }
+}
+
+.shine-effect-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  overflow: hidden;
+}
+
+.shine-ray {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.03) 15%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0.03) 85%,
+    transparent
+  );
+  transform: translateX(-150%) skewX(-18deg);
+  will-change: transform;
+}
+
+.shine-ray.active {
+  animation: sequenced-shine 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}

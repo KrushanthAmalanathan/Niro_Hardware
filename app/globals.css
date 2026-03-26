@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* Smooth snap sections */
+.snap-root {
+  scroll-snap-type: y proximity;
+}
+
+.snap-section {
+  scroll-snap-align: start;
+  scroll-margin-top: 88px; /* if you have a sticky navbar */
+}
+
+
+@keyframes paintSlide {
+  0%   { transform: translateX(-6%) translateY(0%); }
+  50%  { transform: translateX(6%) translateY(-2%); }
+  100% { transform: translateX(-6%) translateY(0%); }
+}
+
+.paint-slide {
+  animation: paintSlide 5s ease-in-out infinite;
+}
+
+
+@keyframes heroPanRight {
+  0% {
+    transform: scale(1.08) translateX(-2%);
+  }
+  100% {
+    transform: scale(1.08) translateX(2%);
+  }
+}
+
+.hero-pan-right {
+  animation: heroPanRight 10s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+
+@keyframes loopFade {
+  0%, 92% { opacity: 0; }
+  100% { opacity: 0.22; }
+}
+
+.loop-fade-mask {
+  background: black;
+  animation: loopFade 8s linear infinite;
+}
+
+/* ================================================= */
+/* SMALL MOBILE (≤ 480px) */
+/* ================================================= */
+@media (max-width: 480px) {
+  .hero-paint {
+    width: 120px;
+    left: 50%;
+    top: 65%;
+  }
+
+  .hero-title {
+    font-size: 32px;
+    line-height: 1.2;
+  }
+
+  .hero-text {
+    font-size: 14px;
+    max-width: 90%;
+  }
+
+  .hero-button {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}
+
+
+/* ================================================= */
+/* MOBILE (≤ 768px) */
+/* ================================================= */
+@media (max-width: 768px) {
+  .hero-paint {
+    width: 150px;
+    left: 55%;
+    top: 62%;
+  }
+
+  .hero-title {
+    font-size: 38px;
+    line-height: 1.15;
+  }
+
+  .hero-text {
+    font-size: 15px;
+    max-width: 95%;
+  }
+
+  .hero-button {
+    padding: 12px 24px;
+    font-size: 15px;
+  }
+}
+
+
+/* ================================================= */
+/* TABLETS / SMALL LAPTOPS (≤ 1024px) */
+/* ================================================= */
+@media (max-width: 1024px) {
+  .hero-paint {
+    width: 250px;
+    left: 60%;
+    top: 60%;
+  }
+
+  .hero-title {
+    font-size: 48px;
+  }
+
+  .hero-text {
+    font-size: 16px;
+    max-width: 520px;
+  }
+
+  .hero-button {
+    padding: 14px 28px;
+    font-size: 16px;
+  }
+}
+
+
+/* ================================================= */
+/* LAPTOPS (≤ 1280px) */
+/* ================================================= */
+@media (max-width: 1280px) {
+  .hero-paint {
+    width: 230px;
+    left: 64%;
+    top: 60%;
+  }
+
+  .hero-title {
+    font-size: 56px;
+  }
+
+  .hero-text {
+    font-size: 17px;
+    max-width: 600px;
+  }
+
+  .hero-button {
+    padding: 16px 32px;
+    font-size: 16px;
+  }
+}
+
+
+/* ================================================= */
+/* LARGE LAPTOPS (≤ 1440px) */
+/* ================================================= */
+@media (max-width: 1440px) {
+  .hero-paint {
+    width: 270px;
+    left: 66%;
+    top: 60%;
+  }
+
+  .hero-title {
+    font-size: 60px;
+  }
+
+  .hero-text {
+    font-size: 18px;
+    max-width: 640px;
+  }
+}
+
+
+/* ================================================= */
+/* FULL HD DESKTOPS (≥ 1920px) – BASE DESIGN */
+/* ================================================= */
+@media (min-width: 1920px) {
+  .hero-paint {
+    width: 320px;
+    left: 68%;
+    top: 58%;
+  }
+
+  .hero-title {
+    font-size: 64px;
+    line-height: 1.05;
+  }
+
+  .hero-text {
+    font-size: 18px;
+    max-width: 680px;
+  }
+
+  .hero-button {
+    padding: 18px 36px;
+    font-size: 17px;
+  }
+}
+
+
+/* ================================================= */
+/* QHD / 2K MONITORS (2560px – 26/27 inch) */
+/* ================================================= */
+@media (min-width: 2560px) {
+  .hero-paint {
+    width: 420px;
+    left: 65%;
+    top: 56%;
+  }
+
+  .hero-title {
+    font-size: 80px;
+    line-height: 1.05;
+  }
+
+  .hero-text {
+    font-size: 22px;
+    max-width: 720px;
+  }
+
+  .hero-button {
+    padding: 22px 44px;
+    font-size: 18px;
+  }
+}
+
+
+/* ================================================= */
+/* 4K / ULTRA HD (3840px) */
+/* ================================================= */
+@media (min-width: 3840px) {
+  .hero-paint {
+    width: 540px;
+    left: 64%;
+    top: 55%;
+  }
+
+  .hero-title {
+    font-size: 96px;
+    line-height: 1.05;
+  }
+
+  .hero-text {
+    font-size: 26px;
+    max-width: 900px;
+  }
+
+  .hero-button {
+    padding: 26px 52px;
+    font-size: 20px;
+  }
+}
+
+.feature-light {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.feature-light::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -160%;
+  width: 42%;
+  height: 160%;
+  transform: rotate(18deg);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.02) 35%,
+    rgba(255, 255, 255, 0.9) 50%,
+    rgba(255, 255, 255, 0.02) 65%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-repeat: no-repeat;
+  pointer-events: none;
+  filter: blur(0.35px);
+  opacity: 0;
+}
+
+.feature-light:hover::before {
+  opacity: 1;
+  animation: thinLightSweep 2.5s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes thinLightSweep {
+  0% {
+    left: -160%;
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    left: 170%;
+  }
+}
+
+
